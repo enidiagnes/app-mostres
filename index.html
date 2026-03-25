@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestió de Mostres</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+  <style>
+    body { font-family: Arial; margin: 0; background:#eef2f7;}
+    header { background:#1e88e5; color:white; padding:15px; text-align:center;}
+    .container { padding:15px;}
+    input, button {
+      margin:5px 0;
+      padding:10px;
+      width:100%;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+    button {
+      background:#1e88e5;
+      color:white;
+      border:none;
+      font-weight:bold;
+    }
+    .card {
+      background:white;
+      padding:15px;
+      margin:10px 0;
+      border-radius:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🧪 Gestió de Mostres</header>
+
+<div class="container" id="app">
+
+<h3>Afegir mostra</h3>
+<input id="id" placeholder="ID (M-001)">
+<input id="tipus" placeholder="Tipus de mostra">
+<input id="data" type="date">
+<input id="hora" type="time">
+<input id="historia" placeholder="Nº història pacient">
+<button onclick="crearQR()">Generar QR</button>
+
+<h3>QR de la mostra</h3>
+<div id="qr"></div>
+
+</div>
+
+<script>
+
+// FUNCIO CREAR QR
+function crearQR() {
+
+  let id = document.getElementById("id").value;
+  let tipus = document.getElementById("tipus").value;
+  let data = document.getElementById("data").value;
+  let hora = document.getElementById("hora").value;
+  let historia = document.getElementById("historia").value;
+
+  if (!id) {
+    alert("Posa un ID!");
+    return;
+  }
+
+  let baseURL = window.location.href.split("?")[0];
+
+  let url = `${baseURL}?id=${id}&tipus=${tipus}&data=${data}&hora=${hora}&historia=${historia}`;
+
+  document.getElementById("qr").innerHTML = "";
+
+  QRCode.toCanvas(document.getElementById("qr"), url);
+}
+
+
+// MOSTRAR MOSTRA DES DEL QR
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if (id) {
+  let tipus = params.get("tipus");
+  let data = params.get("data");
+  let hora = params.get("hora");
+  let historia = params.get("historia");
+
+  document.body.innerHTML = `
+    <div style="padding:20px">
+      <h1>🧪 Mostra ${id}</h1>
+      <p><b>Tipus:</b> ${tipus}</p>
+      <p><b>Data:</b> ${data}</p>
+      <p><b>Hora:</b> ${hora}</p>
+      <p><b>Nº història:</b> ${historia}</p>
+      <hr>
+      <p><i>Memòria digital de la mostra</i></p>
+    </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
